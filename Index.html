@@ -7,11 +7,7 @@
 <title>PornHub Sportsar</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
     background: #101010;
@@ -48,13 +44,9 @@ button {
     cursor: pointer;
 }
 
-button:hover {
-    background: #e65c00;
-}
+button:hover { background: #e65c00; }
 
-canvas {
-    display: block;
-}
+canvas { display: block; }
 </style>
 
 <script type="importmap">
@@ -83,18 +75,12 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x151515);
 
 const camera = new THREE.PerspectiveCamera(
-    45,
-    window.innerWidth / window.innerHeight,
-    0.1,
-    100
+    45, window.innerWidth / window.innerHeight, 0.1, 100
 );
 
 camera.position.set(0, 1.5, 4);
 
-const renderer = new THREE.WebGLRenderer({
-    antialias: true
-});
-
+const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 document.body.appendChild(renderer.domElement);
@@ -105,22 +91,25 @@ const light = new THREE.DirectionalLight(0xffffff, 2);
 light.position.set(3, 5, 4);
 scene.add(light);
 
-// Модель девушки
-const MODEL_FILE = './woman.glb';
-
 const loader = new GLTFLoader();
 
 loader.load(
-    MODEL_FILE,
-    function(gltf) {
+    './woman.glb',
+    (gltf) => {
         const girl = gltf.scene;
         girl.position.set(0, 0, 0);
         girl.scale.set(1, 1, 1);
         scene.add(girl);
     },
-    undefined,
-    function(error) {
-        console.error('Ошибка загрузки модели:', error);
+    (progress) => {
+        if (progress.total > 0) {
+            console.log('Загрузка:', Math.round(
+                progress.loaded / progress.total * 100
+            ) + '%');
+        }
+    },
+    (error) => {
+        console.error('Ошибка модели:', error);
     }
 );
 
