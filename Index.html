@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PornHub Sportsar</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #101010;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+#menu {
+    position: absolute;
+    z-index: 10;
+    top: 35px;
+    left: 40px;
+}
+
+h1 {
+    font-size: 38px;
+    color: #ff6b00;
+}
+
+p {
+    color: #bbb;
+    margin-top: 10px;
+}
+
+button {
+    margin-top: 25px;
+    padding: 15px 40px;
+    background: #ff6b00;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e65c00;
+}
+
+canvas {
+    display: block;
+}
+</style>
+</head>
+
+<body>
+
+<div id="menu">
+    <h1>PornHub Sportsar</h1>
+    <p>Добро пожаловать в спортивный клуб</p>
+    <button id="play">ИГРАТЬ</button>
+</div>
+
+<script type="module">
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+import { GLTFLoader } from
+'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x151515);
+
+const camera = new THREE.PerspectiveCamera(
+    45,
+    window.innerWidth / window.innerHeight,
+    0.1,
+    100
+);
+
+camera.position.set(0, 1.5, 4);
+
+const renderer = new THREE.WebGLRenderer({
+    antialias: true
+});
+
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0xffffff, 1));
+
+const light = new THREE.DirectionalLight(0xffffff, 2);
+light.position.set(3, 5, 4);
+scene.add(light);
+
+// НАЗВАНИЕ ФАЙЛА ДЕВУШКИ:
+const MODEL_FILE = './woman.glb';
+
+const loader = new GLTFLoader();
+
+loader.load(
+    MODEL_FILE,
+    function(gltf) {
+        const girl = gltf.scene;
+        girl.position.set(0, 0, 0);
+        girl.scale.set(1, 1, 1);
+        scene.add(girl);
+    },
+    undefined,
+    function(error) {
+        console.error('Ошибка загрузки модели:', error);
+    }
+);
+
+document.getElementById('play').addEventListener('click', () => {
+    document.getElementById('menu').style.display = 'none';
+});
+
+function animate() {
+    requestAnimationFrame(animate);
+    renderer.render(scene, camera);
+}
+
+animate();
+
+window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+
+</body>
+</html>
