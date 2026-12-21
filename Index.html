@@ -56,22 +56,28 @@ canvas {
     display: block;
 }
 </style>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
 </head>
 
 <body>
 
 <div id="menu">
     <h1>PornHub Sportsar</h1>
-    <p>Добро пожаловать в спортивный Порно клуб</p>
-    <button id="play">ЕБАТЬ</button>
+    <p>Добро пожаловать в спортивный клуб</p>
+    <button id="play">НАЧАТЬ</button>
 </div>
 
 <script type="module">
-import * as THREE from
-'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-
-import { GLTFLoader } from
-'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x151515);
@@ -99,7 +105,7 @@ const light = new THREE.DirectionalLight(0xffffff, 2);
 light.position.set(3, 5, 4);
 scene.add(light);
 
-// НАЗВАНИЕ ФАЙЛА ДЕВУШКИ:
+// Модель девушки
 const MODEL_FILE = './woman.glb';
 
 const loader = new GLTFLoader();
